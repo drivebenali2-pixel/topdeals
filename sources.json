@@ -1,0 +1,622 @@
+{
+ "_aide": [
+  "Rien à remplir : chaque magasin est lu automatiquement à partir de son plan de site (sitemap).",
+  "Le résultat de chaque magasin est visible sur la page status.html du site.",
+  "enabled : false pour désactiver un magasin. On ne contourne jamais un refus (robots.txt, 403, captcha)."
+ ],
+ "settings": {
+  "delay_seconds": 5,
+  "pages_per_store": 20,
+  "parallel_stores": 24,
+  "user_agent": "TopDealsBot/1.0 (+https://topdeals.me/disclosure.html)"
+ },
+ "countries": {
+  "US": {
+   "currency": "USD",
+   "sources": [
+    {
+     "store": "Amazon",
+     "site": "https://www.amazon.com"
+    },
+    {
+     "store": "Best Buy",
+     "site": "https://www.bestbuy.com"
+    },
+    {
+     "store": "Walmart",
+     "site": "https://www.walmart.com"
+    },
+    {
+     "store": "Target",
+     "site": "https://www.target.com"
+    },
+    {
+     "store": "Costco",
+     "site": "https://www.costco.com"
+    },
+    {
+     "store": "Newegg",
+     "site": "https://www.newegg.com"
+    },
+    {
+     "store": "B&H",
+     "site": "https://www.bhphotovideo.com"
+    },
+    {
+     "store": "Micro Center",
+     "site": "https://www.microcenter.com"
+    },
+    {
+     "store": "Apple",
+     "site": "https://www.apple.com",
+     "prefix": "/shop/"
+    },
+    {
+     "store": "Dell",
+     "site": "https://www.dell.com",
+     "prefix": "/en-us/"
+    }
+   ]
+  },
+  "CA": {
+   "currency": "CAD",
+   "sources": [
+    {
+     "store": "Amazon.ca",
+     "site": "https://www.amazon.ca"
+    },
+    {
+     "store": "Best Buy",
+     "site": "https://www.bestbuy.ca",
+     "prefix": "/en-ca/"
+    },
+    {
+     "store": "Walmart",
+     "site": "https://www.walmart.ca",
+     "prefix": "/en/"
+    },
+    {
+     "store": "Costco",
+     "site": "https://www.costco.ca"
+    },
+    {
+     "store": "Canada Computers",
+     "site": "https://www.canadacomputers.com"
+    },
+    {
+     "store": "Memory Express",
+     "site": "https://www.memoryexpress.com"
+    },
+    {
+     "store": "Staples",
+     "site": "https://www.staples.ca"
+    },
+    {
+     "store": "The Source",
+     "site": "https://www.thesource.ca"
+    },
+    {
+     "store": "London Drugs",
+     "site": "https://www.londondrugs.com"
+    },
+    {
+     "store": "Apple",
+     "site": "https://www.apple.com",
+     "prefix": "/ca/shop/"
+    }
+   ]
+  },
+  "GB": {
+   "currency": "GBP",
+   "sources": [
+    {
+     "store": "Amazon",
+     "site": "https://www.amazon.co.uk"
+    },
+    {
+     "store": "Currys",
+     "site": "https://www.currys.co.uk"
+    },
+    {
+     "store": "Argos",
+     "site": "https://www.argos.co.uk"
+    },
+    {
+     "store": "John Lewis",
+     "site": "https://www.johnlewis.com"
+    },
+    {
+     "store": "AO",
+     "site": "https://ao.com"
+    },
+    {
+     "store": "Very",
+     "site": "https://www.very.co.uk"
+    },
+    {
+     "store": "Ebuyer",
+     "site": "https://www.ebuyer.com"
+    },
+    {
+     "store": "Scan",
+     "site": "https://www.scan.co.uk"
+    },
+    {
+     "store": "Box",
+     "site": "https://www.box.co.uk"
+    },
+    {
+     "store": "Laptops Direct",
+     "site": "https://www.laptopsdirect.co.uk"
+    }
+   ]
+  },
+  "FR": {
+   "currency": "EUR",
+   "sources": [
+    {
+     "store": "Amazon",
+     "site": "https://www.amazon.fr"
+    },
+    {
+     "store": "Fnac",
+     "site": "https://www.fnac.com"
+    },
+    {
+     "store": "Darty",
+     "site": "https://www.darty.com"
+    },
+    {
+     "store": "Boulanger",
+     "site": "https://www.boulanger.com"
+    },
+    {
+     "store": "Cdiscount",
+     "site": "https://www.cdiscount.com"
+    },
+    {
+     "store": "LDLC",
+     "site": "https://www.ldlc.com"
+    },
+    {
+     "store": "Rue du Commerce",
+     "site": "https://www.rueducommerce.fr"
+    },
+    {
+     "store": "Materiel.net",
+     "site": "https://www.materiel.net"
+    },
+    {
+     "store": "Leclerc",
+     "site": "https://www.e.leclerc"
+    },
+    {
+     "store": "Apple",
+     "site": "https://www.apple.com",
+     "prefix": "/fr/shop/"
+    }
+   ]
+  },
+  "DE": {
+   "currency": "EUR",
+   "sources": [
+    {
+     "store": "Amazon",
+     "site": "https://www.amazon.de"
+    },
+    {
+     "store": "MediaMarkt",
+     "site": "https://www.mediamarkt.de",
+     "prefix": "/de/"
+    },
+    {
+     "store": "Saturn",
+     "site": "https://www.saturn.de",
+     "prefix": "/de/"
+    },
+    {
+     "store": "Otto",
+     "site": "https://www.otto.de"
+    },
+    {
+     "store": "Notebooksbilliger",
+     "site": "https://www.notebooksbilliger.de"
+    },
+    {
+     "store": "Alternate",
+     "site": "https://www.alternate.de"
+    },
+    {
+     "store": "Cyberport",
+     "site": "https://www.cyberport.de"
+    },
+    {
+     "store": "Expert",
+     "site": "https://www.expert.de"
+    },
+    {
+     "store": "Galaxus",
+     "site": "https://www.galaxus.de",
+     "prefix": "/de/"
+    },
+    {
+     "store": "Idealo",
+     "site": "https://www.idealo.de"
+    }
+   ]
+  },
+  "IT": {
+   "currency": "EUR",
+   "sources": [
+    {
+     "store": "Amazon",
+     "site": "https://www.amazon.it"
+    },
+    {
+     "store": "MediaWorld",
+     "site": "https://www.mediaworld.it",
+     "prefix": "/it/"
+    },
+    {
+     "store": "Unieuro",
+     "site": "https://www.unieuro.it"
+    },
+    {
+     "store": "Euronics",
+     "site": "https://www.euronics.it"
+    },
+    {
+     "store": "Expert",
+     "site": "https://www.expertonline.it"
+    },
+    {
+     "store": "ePRICE",
+     "site": "https://www.eprice.it"
+    },
+    {
+     "store": "Monclick",
+     "site": "https://www.monclick.it"
+    },
+    {
+     "store": "Trony",
+     "site": "https://www.trony.it"
+    },
+    {
+     "store": "Apple",
+     "site": "https://www.apple.com",
+     "prefix": "/it/shop/"
+    },
+    {
+     "store": "Samsung",
+     "site": "https://www.samsung.com",
+     "prefix": "/it/"
+    }
+   ]
+  },
+  "ES": {
+   "currency": "EUR",
+   "sources": [
+    {
+     "store": "Amazon",
+     "site": "https://www.amazon.es"
+    },
+    {
+     "store": "PcComponentes",
+     "site": "https://www.pccomponentes.com"
+    },
+    {
+     "store": "MediaMarkt",
+     "site": "https://www.mediamarkt.es",
+     "prefix": "/es/"
+    },
+    {
+     "store": "El Corte Inglés",
+     "site": "https://www.elcorteingles.es"
+    },
+    {
+     "store": "Fnac",
+     "site": "https://www.fnac.es"
+    },
+    {
+     "store": "Worten",
+     "site": "https://www.worten.es"
+    },
+    {
+     "store": "Carrefour",
+     "site": "https://www.carrefour.es"
+    },
+    {
+     "store": "Coolmod",
+     "site": "https://www.coolmod.com"
+    },
+    {
+     "store": "Phone House",
+     "site": "https://www.phonehouse.es"
+    },
+    {
+     "store": "Apple",
+     "site": "https://www.apple.com",
+     "prefix": "/es/shop/"
+    }
+   ]
+  },
+  "KR": {
+   "currency": "KRW",
+   "sources": [
+    {
+     "store": "Coupang",
+     "site": "https://www.coupang.com"
+    },
+    {
+     "store": "Danawa",
+     "site": "https://www.danawa.com"
+    },
+    {
+     "store": "Naver Shopping",
+     "site": "https://shopping.naver.com"
+    },
+    {
+     "store": "11st",
+     "site": "https://www.11st.co.kr"
+    },
+    {
+     "store": "Gmarket",
+     "site": "https://www.gmarket.co.kr"
+    },
+    {
+     "store": "Auction",
+     "site": "https://www.auction.co.kr"
+    },
+    {
+     "store": "SSG",
+     "site": "https://www.ssg.com"
+    },
+    {
+     "store": "Lotte ON",
+     "site": "https://www.lotteon.com"
+    },
+    {
+     "store": "Interpark",
+     "site": "https://shopping.interpark.com"
+    },
+    {
+     "store": "Hi-Mart",
+     "site": "https://www.e-himart.co.kr"
+    }
+   ]
+  },
+  "JP": {
+   "currency": "JPY",
+   "sources": [
+    {
+     "store": "Amazon.co.jp",
+     "site": "https://www.amazon.co.jp"
+    },
+    {
+     "store": "Rakuten",
+     "site": "https://www.rakuten.co.jp"
+    },
+    {
+     "store": "Yahoo Shopping",
+     "site": "https://shopping.yahoo.co.jp"
+    },
+    {
+     "store": "Kakaku.com",
+     "site": "https://kakaku.com"
+    },
+    {
+     "store": "Yodobashi",
+     "site": "https://www.yodobashi.com"
+    },
+    {
+     "store": "Bic Camera",
+     "site": "https://www.biccamera.com"
+    },
+    {
+     "store": "Yamada Denki",
+     "site": "https://www.yamada-denkiweb.com"
+    },
+    {
+     "store": "Joshin",
+     "site": "https://joshinweb.jp"
+    },
+    {
+     "store": "Sofmap",
+     "site": "https://www.sofmap.com"
+    },
+    {
+     "store": "Apple",
+     "site": "https://www.apple.com",
+     "prefix": "/jp/shop/"
+    }
+   ]
+  },
+  "AU": {
+   "currency": "AUD",
+   "sources": [
+    {
+     "store": "Amazon",
+     "site": "https://www.amazon.com.au"
+    },
+    {
+     "store": "JB Hi-Fi",
+     "site": "https://www.jbhifi.com.au"
+    },
+    {
+     "store": "Harvey Norman",
+     "site": "https://www.harveynorman.com.au"
+    },
+    {
+     "store": "Officeworks",
+     "site": "https://www.officeworks.com.au"
+    },
+    {
+     "store": "The Good Guys",
+     "site": "https://www.thegoodguys.com.au"
+    },
+    {
+     "store": "Kogan",
+     "site": "https://www.kogan.com",
+     "prefix": "/au/"
+    },
+    {
+     "store": "Catch",
+     "site": "https://www.catch.com.au"
+    },
+    {
+     "store": "Bing Lee",
+     "site": "https://www.binglee.com.au"
+    },
+    {
+     "store": "Centrecom",
+     "site": "https://www.centrecom.com.au"
+    },
+    {
+     "store": "MSY",
+     "site": "https://www.msy.com.au"
+    }
+   ]
+  },
+  "AE": {
+   "currency": "AED",
+   "sources": [
+    {
+     "store": "Amazon.ae",
+     "site": "https://www.amazon.ae"
+    },
+    {
+     "store": "Noon",
+     "site": "https://www.noon.com",
+     "prefix": "/uae-en/"
+    },
+    {
+     "store": "Sharaf DG",
+     "site": "https://uae.sharafdg.com"
+    },
+    {
+     "store": "Carrefour",
+     "site": "https://www.carrefouruae.com"
+    },
+    {
+     "store": "Lulu",
+     "site": "https://www.luluhypermarket.com",
+     "prefix": "/en-ae/"
+    },
+    {
+     "store": "Jumbo Electronics",
+     "site": "https://www.jumbo.ae"
+    },
+    {
+     "store": "Emax",
+     "site": "https://www.emaxme.com"
+    },
+    {
+     "store": "Eros",
+     "site": "https://www.erosdigitalhome.ae"
+    },
+    {
+     "store": "Jacky's",
+     "site": "https://www.jackys.com"
+    },
+    {
+     "store": "Virgin Megastore",
+     "site": "https://www.virginmegastore.ae"
+    }
+   ]
+  },
+  "SA": {
+   "currency": "SAR",
+   "sources": [
+    {
+     "store": "Amazon.sa",
+     "site": "https://www.amazon.sa"
+    },
+    {
+     "store": "Noon",
+     "site": "https://www.noon.com",
+     "prefix": "/saudi-en/"
+    },
+    {
+     "store": "Jarir",
+     "site": "https://www.jarir.com"
+    },
+    {
+     "store": "Extra",
+     "site": "https://www.extra.com"
+    },
+    {
+     "store": "Carrefour",
+     "site": "https://www.carrefourksa.com"
+    },
+    {
+     "store": "Lulu",
+     "site": "https://www.luluhypermarket.com",
+     "prefix": "/en-sa/"
+    },
+    {
+     "store": "Panda",
+     "site": "https://www.panda.sa"
+    },
+    {
+     "store": "Sharaf DG",
+     "site": "https://ksa.sharafdg.com"
+    },
+    {
+     "store": "SACO",
+     "site": "https://www.saco.sa"
+    },
+    {
+     "store": "Almanea",
+     "site": "https://www.almanea.sa"
+    }
+   ]
+  },
+  "QA": {
+   "currency": "QAR",
+   "sources": [
+    {
+     "store": "Jumbo Electronics",
+     "site": "https://jumbosouq.com"
+    },
+    {
+     "store": "Lulu",
+     "site": "https://www.luluhypermarket.com",
+     "prefix": "/en-qa/"
+    },
+    {
+     "store": "Carrefour",
+     "site": "https://www.carrefourqatar.com"
+    },
+    {
+     "store": "Noon",
+     "site": "https://www.noon.com",
+     "prefix": "/qatar-en/"
+    },
+    {
+     "store": "Ansar Gallery",
+     "site": "https://www.ansargallery.com"
+    },
+    {
+     "store": "Rawabi",
+     "site": "https://rawabihypermarket.com"
+    },
+    {
+     "store": "iSpace",
+     "site": "https://www.ispace.qa"
+    },
+    {
+     "store": "Electronyat",
+     "site": "https://www.electronyat.qa"
+    },
+    {
+     "store": "Digital Zone",
+     "site": "https://digitalzone.qa"
+    },
+    {
+     "store": "Virgin Megastore",
+     "site": "https://www.virginmegastore.qa"
+    }
+   ]
+  }
+ }
+}

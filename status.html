@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>État des magasins – TopDeals.me</title>
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#f2f4f8;--card:#fff;--text:#14171f;--muted:#5c6470;--line:#dde1e8}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#181c24;--text:#eef1f6;--muted:#9aa3b2;--line:#2a303b}}
+body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--text);padding:16px}
+h1{font-size:22px;margin:0 0 4px}.muted{color:var(--muted);font-size:13px}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.sum span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-weight:600}
+h2{font-size:16px;margin:20px 0 6px}
+.row{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:5px 0}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}
+.ok{background:#16a34a}.warn{background:#eab308}.bad{background:#dc2626}.off{background:#9ca3af}
+.name{font-weight:600}.msg{color:var(--muted);font-size:13px;word-break:break-word}
+</style>
+</head>
+<body>
+<h1>État des magasins</h1>
+<div class="muted" id="upd">Chargement…</div>
+<div class="sum" id="sum"></div>
+<div class="muted">🟢 lu avec succès · 🟡 lisible mais rien d'utile (lecteur sur mesure nécessaire) · 🔴 refuse les robots ou injoignable · ⚪ pas encore testé</div>
+<div id="list"></div>
+<script>
+const NAMES={US:"🇺🇸 USA",CA:"🇨🇦 Canada",GB:"🇬🇧 Royaume-Uni",FR:"🇫🇷 France",DE:"🇩🇪 Allemagne",IT:"🇮🇹 Italie",ES:"🇪🇸 Espagne",KR:"🇰🇷 Corée du Sud",JP:"🇯🇵 Japon",AU:"🇦🇺 Australie",AE:"🇦🇪 Émirats",SA:"🇸🇦 Arabie saoudite",QA:"🇶🇦 Qatar"};
+const CLS={ok:"ok",no_data:"warn",no_products:"warn",error:"warn",blocked:"bad",refused:"bad",unreachable:"bad"};
+const LBL={ok:"OK",no_data:"Pas de prix lisible",no_products:"Aucune fiche produit trouvée",error:"Erreur",blocked:"Interdit par robots.txt",refused:"Refuse les robots",unreachable:"Injoignable"};
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+fetch("data/status.json?v="+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+ document.getElementById("upd").textContent="Dernier passage : "+new Date(d.updated).toLocaleString("fr-FR");
+ const by={},count={ok:0,warn:0,bad:0};
+ Object.values(d.stores).forEach(s=>{(by[s.country]=by[s.country]||[]).push(s);count[CLS[s.status]||"warn"]++});
+ const sum=document.getElementById("sum");
+ [["ok","🟢 OK"],["warn","🟡 À adapter"],["bad","🔴 Refusés"]].forEach(([k,l])=>sum.appendChild(el("span",null,l+" : "+count[k])));
+ const list=document.getElementById("list");
+ Object.keys(NAMES).forEach(cc=>{if(!by[cc])return;list.appendChild(el("h2",null,NAMES[cc]));
+  by[cc].sort((a,b)=>(a.status==="ok"?0:1)-(b.status==="ok"?0:1)).forEach(s=>{
+   const r=el("div","row");r.appendChild(el("span","dot "+(CLS[s.status]||"off")));
+   const t=el("div");t.appendChild(el("div","name",s.store+" — "+(LBL[s.status]||s.status)));
+   t.appendChild(el("div","msg",(s.message||"")+(s.pages?" · "+s.pages+" pages lues":"")));
+   r.appendChild(t);list.appendChild(r)})})
+}).catch(()=>{document.getElementById("upd").textContent="Aucun passage du robot pour l'instant. La page se remplira après la première mise à jour."});
+</script>
+</body>
+</html>
