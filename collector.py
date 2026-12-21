@@ -58,6 +58,7 @@ MIN_DISCOUNT = 10         # en dessous : pas affichée
 MAX_BYTES = 6 * 1024 * 1024
 MAX_SITEMAP_BYTES = 40 * 1024 * 1024
 DISCOVER_EVERY_DAYS = 7
+SETTINGS = {}   # réglages globaux lus dans sources.json
 
 # ---------------------------------------------------------------- catégories
 EXCLUDE = re.compile(
@@ -286,9 +287,122 @@ def _from_product(p, page_url):
     }
 
 
+MICRO_PRICE = re.compile(r'itemprop=["\']price["\'][^>]*?(?:content=["\']([^"\']+)["\']|>\s*([^<]{1,40}))', re.I)
+MICRO_PRICE2 = re.compile(r'content=["\']([^"\']+)["\'][^>]*itemprop=["\']price["\']', re.I)
+MICRO_CUR = re.compile(r'itemprop=["\']priceCurrency["\'][^>]*content=["\']([A-Za-z]{3})["\']|'
+                       r'content=["\']([A-Za-z]{3})["\'][^>]*itemprop=["\']priceCurrency["\']', re.I)
+MICRO_NAME = re.compile(r'itemprop=["\']name["\'][^>]*?(?:content=["\']([^"\']{5,200})["\']|>\s*([^<]{5,200})<)', re.I)
+H1 = re.compile(r"<h1[^>]*>(.*?)</h1>", re.S | re.I)
+TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)
+TAGS = re.compile(r"<[^>]+>")
+EMBED = re.compile(r'<script[^>]*(?:id=["\']__NEXT_DATA__["\']|type=["\']application/json["\'])[^>]*>(.*?)</script>',
+                   re.S | re.I)
+STATE = re.compile(r'window\.(?:__INITIAL_STATE__|__PRELOADED_STATE__|__APOLLO_STATE__|__NUXT__|__STATE__)\s*=\s*'
+                   r'(\{.*?\})\s*;?\s*</script>', re.S)
+PRICE_KEYS = ("price", "salePrice", "sale_price", "currentPrice", "current_price", "finalPrice", "final_price",
+              "offerPrice", "sellingPrice", "specialPrice", "priceValue", "discountedPrice", "promoPrice")
+REF_KEYS = ("listPrice", "list_price", "regularPrice", "regular_price", "wasPrice", "was_price", "originalPrice",
+            "original_price", "oldPrice", "old_price", "strikePrice", "strikethroughPrice", "rrp", "msrp",
+            "basePrice", "compareAtPrice", "crossedPrice")
+NAME_KEYS = ("name", "title", "productName", "product_name", "displayName")
+CUR_KEYS = ("priceCurrency", "currency", "currencyCode", "currency_code")
+
+
+def _clean(t):
+    return re.sub(r"\s+", " ", html.unescape(TAGS.sub(" ", t or ""))).strip()
+
+
+def _meta(text):
+    meta = {}
+    for tag in META.findall(text):
+        k = re.search(r'(?:property|name|itemprop)=["\']([^"\']+)["\']', tag)
+        v = re.search(r'content=["\']([^"\']*)["\']', tag)
+        if k and v:
+            meta.setdefault(k.group(1).lower(), html.unescape(v.group(1)))
+    return meta
+
+
+def _page_title(text, meta):
+    t = meta.get("og:title")
+    if not t:
+        m = H1.search(text)
+        t = _clean(m.group(1)) if m else ""
+    if not t:
+        m = TITLE.search(text)
+        t = _clean(m.group(1)) if m else ""
+        t = re.split(r"\s[|\u2013\u2014-]\s", t)[0] if t else t
+    return (t or "").strip()[:200]
+
+
+def _pval(v):
+    if isinstance(v, dict):
+        for k in ("value", "amount", "current", "price", "raw", "centAmount"):
+            if k in v:
+                n = _pval(v[k])
+                if n and k == "centAmount":
+                    n = n / 100
+                return n
+        return None
+    if isinstance(v, (list, tuple)):
+        return _pval(v[0]) if v else None
+    n = _num(v)
+    return n if n and 0 < n < 10_000_000 else None
+
+
+def _words(t):
+    return set(w for w in re.findall(r"[a-z0-9]+", (t or "").lower()) if len(w) > 1)
+
+
+def _from_embedded(text, page_url, title):
+    """Cherche un produit dans les données JSON intégrées à la page (Next.js, Nuxt, état initial…)."""
+    blobs = []
+    for b in EMBED.findall(text) + STATE.findall(text):
+        if 50 < len(b) < 8_000_000:
+            try:
+                blobs.append(json.loads(html.unescape(b.strip()) if b.lstrip().startswith("{&") else b.strip()))
+            except Exception:
+                continue
+    if not blobs:
+        return None
+    tw = _words(title)
+    best, best_score, seen = None, 0.0, [0]
+
+    def walk(node, depth):
+        nonlocal best, best_score
+        seen[0] += 1
+        if depth > 14 or seen[0] > 300_000:
+            return
+        if isinstance(node, dict):
+            name = next((node[k] for k in NAME_KEYS if isinstance(node.get(k), str) and 4 < len(node[k]) < 220), None)
+            price = next((p for p in (_pval(node.get(k)) for k in PRICE_KEYS if k in node) if p), None)
+            if name and price:
+                nw = _words(name)
+                score = len(nw & tw) / max(1, len(tw)) if tw else 0.3
+                if score > best_score:
+                    ref = next((r for r in (_pval(node.get(k)) for k in REF_KEYS if k in node) if r), None)
+                    cur = next((str(node[k]).upper() for k in CUR_KEYS if isinstance(node.get(k), str)
+                                and len(node[k]) == 3), None)
+                    img = node.get("image") or node.get("imageUrl") or node.get("image_url") or node.get("images")
+                    best, best_score = {"title": name.strip()[:200], "price": price,
+                                        "ref": ref if ref and ref > price else None, "currency": cur,
+                                        "url": page_url, "image": _image(img),
+                                        "brand": node.get("brand") if isinstance(node.get("brand"), str) else None}, score
+            for v in node.values():
+                if isinstance(v, (dict, list)):
+                    walk(v, depth + 1)
+        elif isinstance(node, list):
+            for v in node[:500]:
+                if isinstance(v, (dict, list)):
+                    walk(v, depth + 1)
+
+    for b in blobs:
+        walk(b, 0)
+    return best if best and best_score >= 0.5 else None
+
+
 def extract(text, page_url):
     found = []
-    for block in LDJSON.findall(text):
+    for block in LDJSON.findall(text):                       # 1. JSON-LD schema.org
         try:
             data = json.loads(html.unescape(block.strip()), strict=False)
         except Exception:
@@ -299,23 +413,36 @@ def extract(text, page_url):
             item = _from_product(n, page_url)
             if item and item["price"]:
                 found.append(item)
-    if not found:  # repli : balises Open Graph d'une fiche produit
-        meta = {}
-        for tag in META.findall(text):
-            k = re.search(r'(?:property|name)=["\']([^"\']+)["\']', tag)
-            v = re.search(r'content=["\']([^"\']*)["\']', tag)
-            if k and v:
-                meta[k.group(1).lower()] = html.unescape(v.group(1))
-        price = _num(meta.get("product:price:amount") or meta.get("og:price:amount"))
-        if price and meta.get("og:title"):
-            found.append({
-                "title": meta["og:title"][:200], "price": price, "ref": None,
-                "currency": (meta.get("product:price:currency") or meta.get("og:price:currency") or "").upper() or None,
-                "url": urljoin(page_url, meta.get("og:url") or page_url),
-                "image": meta.get("og:image"), "brand": meta.get("product:brand"),
-            })
+    if not found:
+        meta = _meta(text)
+        title = _page_title(text, meta)
+        img = meta.get("og:image")
+        # 2. balises meta (Open Graph / produit)
+        price = _num(meta.get("product:price:amount") or meta.get("og:price:amount") or meta.get("price"))
+        cur = (meta.get("product:price:currency") or meta.get("og:price:currency") or meta.get("pricecurrency") or "")
+        if not price:                                       # 3. microdonnées itemprop="price"
+            m = MICRO_PRICE.search(text) or MICRO_PRICE2.search(text)
+            if m:
+                price = _num(next((g for g in m.groups() if g), None))
+                mc = MICRO_CUR.search(text)
+                cur = cur or (next((g for g in mc.groups() if g), "") if mc else "")
+                if not title:
+                    mn = MICRO_NAME.search(text)
+                    title = _clean(next((g for g in mn.groups() if g), "")) if mn else ""
+        if price and title and 0 < price < 10_000_000:
+            found.append({"title": title, "price": price, "ref": None, "currency": cur.upper() or None,
+                          "url": urljoin(page_url, meta.get("og:url") or page_url), "image": img,
+                          "brand": meta.get("product:brand")})
+        else:                                               # 4. données JSON intégrées
+            item = _from_embedded(text, page_url, title)
+            if item:
+                item["image"] = item["image"] or img
+                found.append(item)
     seen, out = set(), []
     for f in found:
+        f["url"] = urljoin(page_url, f["url"])
+        if f["image"]:
+            f["image"] = urljoin(page_url, f["image"])
         if f["url"] not in seen and f["url"].startswith(("http://", "https://")):
             seen.add(f["url"])
             out.append(f)
@@ -433,20 +560,74 @@ URL_WANTED = re.compile(
     r"telefono|handy|oneplus|xiaomi|redmi|motorola|smartwatch|smart-watch|apple-watch|galaxy-watch|pixel-watch|"
     r"montre-connectee|reloj-inteligente|garmin|fitbit|amazfit|airpods|노트북|스마트폰|스마트워치|"
     r"ノートパソコン|スマートフォン|スマートウォッチ|لابتوب|هاتف|ساعة)", re.I)
-URL_SKIP = re.compile(r"(case|cover|coque|housse|funda|charger|chargeur|cable|protector|strap|sleeve|"
+URL_SKIP = re.compile(r"(case|cover|coque|housse|funda|custodia|charger|chargeur|cable|protector|strap|sleeve|"
                       r"/blog|/news|/help|/support|/stores?/|/reviews?/|/compare|\.jpg|\.png|\.pdf)", re.I)
-SM_PREFER = re.compile(r"(product|prod|pdp|item|goods|catalog|sku|detail|/p[_-])", re.I)
-SM_SKIP = re.compile(r"(image|video|blog|news|article|store-?locator|brand|static|content|help|review|"
-                     r"category|categories|cms|page[s]?[-_.]|faq)", re.I)
+SM_PREFER = re.compile(r"(product|prod|pdp|item|goods|catalog|sku|detail|/p[_-]|artikel|articulo|articolo|produit)", re.I)
+SM_TOPIC = re.compile(r"(laptop|notebook|computer|informati|ordinat|phone|mobile|telefon|handy|electronic|"
+                      r"tech|multimedia|watch|wearable|audio|apple|samsung)", re.I)
+SM_SKIP = re.compile(r"(image|video|blog|news|article|store-?locator|static|content|help|review|"
+                     r"cms|page[s]?[-_.]|faq|recipe|grocery|food|fashion|beauty|toy|garden|furniture)", re.I)
+URLBLOCK = re.compile(r"<url>(.*?)</url>", re.S | re.I)
+IMGTITLE = re.compile(r"<image:(?:title|caption)>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</image:", re.S | re.I)
 LOC = re.compile(r"<loc>\s*(?:<!\[CDATA\[)?\s*([^<\]\s]+)", re.I)
+ANCHOR = re.compile(r'<a\s[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', re.S | re.I)
+CAT_LINK = re.compile(r"(laptops?|notebooks?|ordinateurs?[-_ ]portables?|pc[-_ ]portables?|portatil(es|i)?|"
+                      r"smartphones?|t[ée]l[ée]phones?[-_ ]portables?|mobiles?[-_ ]phones?|handys?|cellulari|moviles|"
+                      r"smartwatch(es)?|montres?[-_ ]connect[ée]es|wearables?|airpods|노트북|스마트폰|"
+                      r"ノートパソコン|スマートフォン|لابتوب|جوالات|هواتف)", re.I)
+PRODUCT_HINT = re.compile(r"(/p/|/product|/products/|/dp/|/pd/|/item|/prod|/goods|\.p\?|-p-\d|/\d{5,}|\d{6,}\.html|"
+                          r"/buy-)", re.I)
 
 
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60]
 
 
+def _same_site(u, p):
+    host = urlparse(u).netloc.split(":")[0]
+    return host.endswith(p.netloc.split(":")[0].replace("www.", ""))
+
+
+def crawl_categories(src, f, log, limit=300):
+    """Plan B : part de la page d'accueil et suit les liens vers les rayons laptops, smartphones…"""
+    base = src["site"].rstrip("/")
+    prefix = src.get("prefix", "")
+    p = urlparse(base)
+    start = base + (prefix if prefix else "/")
+    home, why = f.get(start)
+    if not home:
+        log(f"      page d'accueil -> {why}")
+        return []
+    cats = []
+    for href, label in ANCHOR.findall(home):
+        u = urljoin(start, html.unescape(href))
+        if _same_site(u, p) and (not prefix or urlparse(u).path.startswith(prefix)) \
+                and (CAT_LINK.search(u) or CAT_LINK.search(_clean(label))) and not URL_SKIP.search(u) \
+                and u not in cats:
+            cats.append(u)
+    found = []
+    for cat in cats[: int(src.get("max_categories", 6))]:
+        text, why = f.get(cat)
+        log(f"      rayon {cat} -> {why}")
+        if not text:
+            continue
+        if extract(text, cat):
+            found.append(cat)                # la page de rayon contient elle-même des produits lisibles
+        for href, _ in ANCHOR.findall(text):
+            u = urljoin(cat, html.unescape(href)).split("#")[0]
+            low = u.lower()
+            if _same_site(u, p) and (not prefix or urlparse(u).path.startswith(prefix)) \
+                    and (URL_WANTED.search(low) or PRODUCT_HINT.search(low)) and not URL_SKIP.search(low) \
+                    and u != cat and not CAT_LINK.fullmatch(urlparse(u).path.strip("/").split("/")[-1] or "x"):
+                found.append(u)
+            if len(found) >= limit:
+                break
+    return list(dict.fromkeys(found))
+
+
 def discover(src, f, log):
-    """Trouve des adresses de fiches produit via les sitemaps publiés par le site."""
+    """Trouve des adresses de fiches produit : sitemaps d'abord, puis rayons du site (plan B)."""
+    from urllib.parse import unquote
     base = src["site"].rstrip("/")
     prefix = src.get("prefix", "")
     p = urlparse(base)
@@ -454,10 +635,19 @@ def discover(src, f, log):
     f.allowed(root + "/")                          # lit robots.txt (et ses lignes Sitemap:)
     if not f.robots[root].can_fetch("TopDealsBot", base + "/"):
         return None, f.why_blocked
+    pattern = re.compile(src["product_pattern"]) if src.get("product_pattern") else None
+    loc_hint = prefix.strip("/").lower()
+
+    def rank(u):
+        low = u.lower()
+        return (0 if SM_PREFER.search(low) else 1) + (0 if SM_TOPIC.search(low) else 1) + \
+               (0 if (loc_hint and loc_hint in low) else (1 if loc_hint else 0))
+
     queue = list(src.get("sitemaps") or f.sitemaps or [root + "/sitemap.xml", root + "/sitemap_index.xml"])
-    done, found, budget = set(), [], int(src.get("max_sitemaps", 10))
-    while queue and budget > 0 and len(found) < 3000:
-        queue.sort(key=lambda u: (0 if SM_PREFER.search(u) else 1))
+    done, found = set(), []
+    budget = int(src.get("max_sitemaps", SETTINGS.get("max_sitemaps", 40)))
+    while queue and budget > 0 and len(found) < 1500:
+        queue.sort(key=rank)
         sm = queue.pop(0)
         if sm in done:
             continue
@@ -467,26 +657,32 @@ def discover(src, f, log):
         if not text:
             log(f"      sitemap {sm} -> {why}")
             continue
-        locs = [html.unescape(x) for x in LOC.findall(text)]
-        if "<sitemapindex" in text[:3000].lower():
-            for u in locs:
+        if "<sitemapindex" in text[:5000].lower():
+            for u in (html.unescape(x) for x in LOC.findall(text)):
                 if u not in done and not SM_SKIP.search(u.rsplit("/", 1)[-1]):
                     queue.append(u)
             continue
-        for u in locs:
-            try:
-                from urllib.parse import unquote
-                low = unquote(u).lower()
-            except Exception:
-                low = u.lower()
-            if urlparse(u).netloc.split(":")[0].endswith(p.netloc.split(":")[0].replace("www.", "")) \
-                    and (not prefix or urlparse(u).path.startswith(prefix)) \
-                    and URL_WANTED.search(low) and not URL_SKIP.search(low):
+        blocks = URLBLOCK.findall(text) or [f"<loc>{x}</loc>" for x in LOC.findall(text)]
+        for blk in blocks:
+            m = LOC.search(blk)
+            if not m:
+                continue
+            u = html.unescape(m.group(1))
+            low = unquote(u).lower()
+            extra = " ".join(_clean(t) for t in IMGTITLE.findall(blk)).lower()
+            if _same_site(u, p) and (not prefix or urlparse(u).path.startswith(prefix)) \
+                    and (URL_WANTED.search(low) or URL_WANTED.search(extra) or (pattern and pattern.search(u)
+                         and (not extra or URL_WANTED.search(extra)))) \
+                    and not URL_SKIP.search(low) and not URL_SKIP.search(extra):
                 found.append(u)
     found = list(dict.fromkeys(found))
-    if not done:
-        return [], "aucun sitemap"
-    return found, f"{len(found)} fiches produit trouvées dans {len(done)} sitemap(s)"
+    note = f"{len(found)} fiches produit trouvées dans {len(done)} sitemap(s)" if done else "aucun sitemap"
+    if len(found) < 30:                            # plan B : les rayons du site
+        more = crawl_categories(src, f, log)
+        if more:
+            found = list(dict.fromkeys(found + more))
+            note += f" + {len(more)} via les rayons du site"
+    return found, note
 
 
 def run_store(cc, src, settings, now):
@@ -530,14 +726,15 @@ def run_store(cc, src, settings, now):
                             break
                         read(link)
         elif src.get("site"):                       # découverte automatique
-            if not cache.get("urls") or now - cache.get("ts", 0) > DISCOVER_EVERY_DAYS * 86400:
+            age = now - cache.get("ts", 0)
+            if cache.get("v") != 2 or age > DISCOVER_EVERY_DAYS * 86400 or (not cache.get("urls") and age > 86400):
                 urls, why = discover(src, f, log)
                 log(f"  [{cc}] {store}: {why}")
                 if urls is None:
                     state.update(status="unreachable" if "injoignable" in why else
                                  "refused" if "refuse" in why else "blocked", message=why)
                     return state, [], logs
-                cache.update(ts=now, urls=urls, pos=0, note=why)
+                cache.update(ts=now, urls=urls, pos=0, note=why, v=2)
             urls = cache.get("urls", [])
             if not urls:
                 state.update(status="no_products", message=cache.get("note") or "aucune fiche produit trouvée")
@@ -620,6 +817,7 @@ def main():
 
     conf = load_json(os.path.join(ROOT, "sources.json"), {})
     settings = conf.get("settings", {})
+    SETTINGS.update(settings)
 
     if args.test:
         fetcher = Fetcher(settings.get("user_agent", "TopDealsBot/1.0"), settings.get("delay_seconds", 5))

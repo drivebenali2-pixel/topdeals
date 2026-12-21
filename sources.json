@@ -7,8 +7,9 @@
  "settings": {
   "delay_seconds": 5,
   "pages_per_store": 20,
-  "parallel_stores": 24,
-  "user_agent": "TopDealsBot/1.0 (+https://topdeals.me/disclosure.html)"
+  "parallel_stores": 32,
+  "user_agent": "TopDealsBot/1.0 (+https://topdeals.me/disclosure.html)",
+  "max_sitemaps": 40
  },
  "countries": {
   "US": {
