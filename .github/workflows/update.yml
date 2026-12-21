@@ -1,0 +1,34 @@
+name: Update deals
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"   # toutes les 2 heures (environ 360 mises en ligne par mois)
+  workflow_dispatch:          # bouton « Run workflow » pour lancer à la main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-deals
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      DEMO: "auto"   # exemples fictifs seulement pour les pays sans vraie offre ; supprime la ligne pour ne jamais en montrer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect prices
+        run: python3 collector.py
+      - name: Save data
+        run: |
+          git config user.name "topdeals-bot"
+          git config user.email "topdeals-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Update deals $(date -u +'%Y-%m-%d %H:%M')"
+          git push
