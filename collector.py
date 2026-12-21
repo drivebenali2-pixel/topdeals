@@ -32,6 +32,7 @@ import random
 import re
 import statistics
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -112,6 +113,18 @@ def detect_brand(title, brand=None):
 
 
 # ---------------------------------------------------------------- réseau
+# Délai partagé par site entre tous les fils : apple.com, noon.com… sont listés pour plusieurs pays,
+# mais un même site ne reçoit jamais plus d'une page toutes les 5 secondes.
+_HOST_GUARD = threading.Lock()
+_HOST_LOCKS = {}
+_HOST_LAST = {}
+
+
+def _host_lock(host):
+    with _HOST_GUARD:
+        return _HOST_LOCKS.setdefault(host, threading.Lock())
+
+
 class Fetcher:
     def __init__(self, user_agent, delay):
         self.ua = user_agent
@@ -129,22 +142,23 @@ class Fetcher:
             "Accept-Encoding": "gzip, deflate",
             "Accept-Language": "en,fr;q=0.8,*;q=0.5",
         })
-        host = urlparse(url).netloc
-        wait = self.last.get(host, 0) + self.delay - time.time()
-        if wait > 0:
-            time.sleep(wait)
-        try:
-            with urllib.request.urlopen(req, timeout=25) as r:
-                body = r.read(limit + 1)
-                status, enc = r.status, (r.headers.get("Content-Encoding") or "").lower()
-                ctype = r.headers.get("Content-Type") or ""
-        except urllib.error.HTTPError as e:
-            self.last[host] = time.time()
-            return e.code, "", ""
-        except Exception as e:  # réseau, délai, certificat…
-            self.last[host] = time.time()
-            return 0, "", str(e)
-        self.last[host] = time.time()
+        host = urlparse(url).netloc.lower()
+        with _host_lock(host):                       # un seul fil à la fois par site
+            wait = _HOST_LAST.get(host, 0) + self.delay - time.time()
+            if wait > 0:
+                time.sleep(wait)
+            try:
+                with urllib.request.urlopen(req, timeout=25) as r:
+                    body = r.read(limit + 1)
+                    status, enc = r.status, (r.headers.get("Content-Encoding") or "").lower()
+                    ctype = r.headers.get("Content-Type") or ""
+            except urllib.error.HTTPError as e:
+                _HOST_LAST[host] = time.time()
+                return e.code, "", ""
+            except Exception as e:  # réseau, délai, certificat…
+                _HOST_LAST[host] = time.time()
+                return 0, "", str(e)
+            _HOST_LAST[host] = time.time()
         if len(body) > limit:
             return status, "", "page trop grande"
         try:
