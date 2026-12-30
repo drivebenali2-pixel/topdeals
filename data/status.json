@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T09:00+00:00",
+ "updated": "2026-12-30T10:57+00:00",
  "stores": {
   "US|Amazon": {
    "store": "Amazon",
@@ -8,7 +8,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 2 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "US"
   },
   "US|Best Buy": {
@@ -18,7 +18,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 11 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "US"
   },
   "US|Walmart": {
@@ -29,7 +29,7 @@
    "status": "ok",
    "message": "10 produits lus",
    "last_error": "page de blocage (on n'insiste pas)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "US"
   },
   "US|Target": {
@@ -40,7 +40,7 @@
    "status": "refused",
    "message": "le site refuse les robots (page de blocage (on n'insiste pas))",
    "last_error": "page de blocage (on n'insiste pas)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "US"
   },
   "US|Costco": {
@@ -50,7 +50,7 @@
    "products": 0,
    "status": "no_data",
    "message": "pages lues mais sans prix lisible (lecteur sur mesure nécessaire)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "US"
   },
   "US|Newegg": {
@@ -60,7 +60,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 8 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "US"
   },
   "US|B&H": {
@@ -70,7 +70,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 2 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "US"
   },
   "US|Micro Center": {
@@ -80,28 +80,28 @@
    "products": 0,
    "status": "blocked",
    "message": "interdit par robots.txt",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "US"
   },
   "US|Apple": {
    "store": "Apple",
    "site": "https://www.apple.com",
    "pages": 20,
-   "products": 18,
+   "products": 20,
    "status": "ok",
-   "message": "18 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "20 produits lus",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "US"
   },
   "US|Dell": {
    "store": "Dell",
    "site": "https://www.dell.com",
-   "pages": 4,
+   "pages": 6,
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403)",
    "last_error": "HTTP 403",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "US"
   },
   "CA|Amazon.ca": {
@@ -111,27 +111,28 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 2 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "CA"
   },
   "CA|Best Buy": {
    "store": "Best Buy",
    "site": "https://www.bestbuy.ca",
    "pages": 20,
-   "products": 18,
+   "products": 17,
    "status": "ok",
-   "message": "18 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "17 produits lus",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "CA"
   },
   "CA|Walmart": {
    "store": "Walmart",
    "site": "https://www.walmart.ca",
    "pages": 20,
-   "products": 17,
+   "products": 13,
    "status": "ok",
-   "message": "17 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "13 produits lus",
+   "last_error": "page de blocage (on n'insiste pas)",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "CA"
   },
   "CA|Costco": {
@@ -141,18 +142,17 @@
    "products": 0,
    "status": "no_data",
    "message": "pages lues mais sans prix lisible (lecteur sur mesure nécessaire)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "CA"
   },
   "CA|Canada Computers": {
    "store": "Canada Computers",
    "site": "https://www.canadacomputers.com",
    "pages": 20,
-   "products": 18,
+   "products": 19,
    "status": "ok",
-   "message": "18 produits lus",
-   "last_error": "HTTP 522",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "19 produits lus",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "CA"
   },
   "CA|Memory Express": {
@@ -162,7 +162,7 @@
    "products": 0,
    "status": "no_data",
    "message": "pages lues mais sans prix lisible (lecteur sur mesure nécessaire)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "CA"
   },
   "CA|Staples": {
@@ -172,7 +172,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 1 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "CA"
   },
   "CA|The Source": {
@@ -182,7 +182,7 @@
    "products": 0,
    "status": "unreachable",
    "message": "site injoignable",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "CA"
   },
   "CA|London Drugs": {
@@ -192,7 +192,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "CA"
   },
   "CA|Apple": {
@@ -202,7 +202,7 @@
    "products": 20,
    "status": "ok",
    "message": "20 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "CA"
   },
   "GB|Amazon": {
@@ -212,7 +212,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 2 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "GB"
   },
   "GB|Currys": {
@@ -222,7 +222,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "GB"
   },
   "GB|Argos": {
@@ -232,7 +232,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "GB"
   },
   "GB|John Lewis": {
@@ -242,7 +242,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 40 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "GB"
   },
   "GB|AO": {
@@ -253,7 +253,7 @@
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403)",
    "last_error": "HTTP 403",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "GB"
   },
   "GB|Very": {
@@ -263,7 +263,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "GB"
   },
   "GB|Ebuyer": {
@@ -273,7 +273,7 @@
    "products": 0,
    "status": "unreachable",
    "message": "site injoignable",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "GB"
   },
   "GB|Scan": {
@@ -284,27 +284,28 @@
    "status": "blocked",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
    "last_error": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "GB"
   },
   "GB|Box": {
    "store": "Box",
    "site": "https://www.box.co.uk",
    "pages": 20,
-   "products": 137,
+   "products": 15,
    "status": "ok",
-   "message": "137 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "15 produits lus",
+   "last_error": "HTTP 404",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "GB"
   },
   "GB|Laptops Direct": {
    "store": "Laptops Direct",
    "site": "https://www.laptopsdirect.co.uk",
    "pages": 20,
-   "products": 5,
+   "products": 7,
    "status": "ok",
-   "message": "5 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "7 produits lus",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "GB"
   },
   "FR|Amazon": {
@@ -314,7 +315,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 2 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "FR"
   },
   "FR|Fnac": {
@@ -324,7 +325,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "FR"
   },
   "FR|Darty": {
@@ -334,7 +335,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "FR"
   },
   "FR|Boulanger": {
@@ -344,47 +345,48 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 400 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "FR"
   },
   "FR|Cdiscount": {
    "store": "Cdiscount",
    "site": "https://www.cdiscount.com",
-   "pages": 20,
-   "products": 66,
+   "pages": 19,
+   "products": 64,
    "status": "ok",
-   "message": "66 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "64 produits lus",
+   "last_error": "interdit par robots.txt",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "FR"
   },
   "FR|LDLC": {
    "store": "LDLC",
    "site": "https://www.ldlc.com",
    "pages": 20,
-   "products": 175,
+   "products": 236,
    "status": "ok",
-   "message": "175 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "236 produits lus",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "FR"
   },
   "FR|Rue du Commerce": {
    "store": "Rue du Commerce",
    "site": "https://www.rueducommerce.fr",
    "pages": 20,
-   "products": 210,
+   "products": 207,
    "status": "ok",
-   "message": "210 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "207 produits lus",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "FR"
   },
   "FR|Materiel.net": {
    "store": "Materiel.net",
    "site": "https://www.materiel.net",
    "pages": 20,
-   "products": 584,
+   "products": 538,
    "status": "ok",
-   "message": "584 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "538 produits lus",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "FR"
   },
   "FR|Leclerc": {
@@ -394,7 +396,7 @@
    "products": 2,
    "status": "ok",
    "message": "2 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "FR"
   },
   "FR|Apple": {
@@ -404,7 +406,7 @@
    "products": 20,
    "status": "ok",
    "message": "20 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "FR"
   },
   "DE|Amazon": {
@@ -414,18 +416,17 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 2 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "DE"
   },
   "DE|MediaMarkt": {
    "store": "MediaMarkt",
    "site": "https://www.mediamarkt.de",
    "pages": 20,
-   "products": 196,
+   "products": 153,
    "status": "ok",
-   "message": "196 produits lus",
-   "last_error": "HTTP 404",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "153 produits lus",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "DE"
   },
   "DE|Saturn": {
@@ -435,7 +436,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 1 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "DE"
   },
   "DE|Otto": {
@@ -446,7 +447,7 @@
    "status": "no_data",
    "message": "pages lues mais sans prix lisible (lecteur sur mesure nécessaire)",
    "last_error": "HTTP 400",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "DE"
   },
   "DE|Notebooksbilliger": {
@@ -457,7 +458,7 @@
    "status": "no_data",
    "message": "pages lues mais sans prix lisible (lecteur sur mesure nécessaire)",
    "last_error": "HTTP 404",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "DE"
   },
   "DE|Alternate": {
@@ -467,7 +468,7 @@
    "products": 0,
    "status": "no_data",
    "message": "pages lues mais sans prix lisible (lecteur sur mesure nécessaire)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "DE"
   },
   "DE|Cyberport": {
@@ -477,7 +478,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "DE"
   },
   "DE|Expert": {
@@ -487,7 +488,7 @@
    "products": 0,
    "status": "no_data",
    "message": "pages lues mais sans prix lisible (lecteur sur mesure nécessaire)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "DE"
   },
   "DE|Galaxus": {
@@ -497,7 +498,7 @@
    "products": 0,
    "status": "unreachable",
    "message": "site injoignable",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "DE"
   },
   "DE|Idealo": {
@@ -507,7 +508,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "DE"
   },
   "IT|Amazon": {
@@ -517,7 +518,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 2 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "IT"
   },
   "IT|MediaWorld": {
@@ -527,38 +528,38 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 1 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "IT"
   },
   "IT|Unieuro": {
    "store": "Unieuro",
    "site": "https://www.unieuro.it",
    "pages": 20,
-   "products": 13,
+   "products": 15,
    "status": "ok",
-   "message": "13 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "15 produits lus",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "IT"
   },
   "IT|Euronics": {
    "store": "Euronics",
    "site": "https://www.euronics.it",
    "pages": 20,
-   "products": 19,
+   "products": 20,
    "status": "ok",
-   "message": "19 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "20 produits lus",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "IT"
   },
   "IT|Expert": {
    "store": "Expert",
    "site": "https://www.expertonline.it",
-   "pages": 9,
+   "pages": 6,
    "products": 0,
    "status": "unreachable",
-   "message": "HTTP 0 URL can't contain control characters. '/it/it/exp/shop/dept/smartphone-cellulari/homeContent.Seconda_Immagine_Rettangolare_Link ? homeContent.Seconda_Immagine_Rettangolare_Link :' (found at least ' ')",
-   "last_error": "HTTP 0 URL can't contain control characters. '/it/it/exp/shop/dept/smartphone-cellulari/homeContent.Seconda_Immagine_Rettangolare_Link ? homeContent.Seconda_Immagine_Rettangolare_Link :' (found at least ' ')",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "HTTP 0 URL can't contain control characters. '/it/it/exp/shop/dept/accessori-smartphone-cellulari/homeContent.Prima_Immagine_Quadrata_Link ? homeContent.Prima_Immagine_Quadrata_Link :' (found at least ' ')",
+   "last_error": "HTTP 0 URL can't contain control characters. '/it/it/exp/shop/dept/accessori-smartphone-cellulari/homeContent.Prima_Immagine_Quadrata_Link ? homeContent.Prima_Immagine_Quadrata_Link :' (found at least ' ')",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "IT"
   },
   "IT|ePRICE": {
@@ -568,7 +569,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "IT"
   },
   "IT|Monclick": {
@@ -578,7 +579,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 2 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "IT"
   },
   "IT|Trony": {
@@ -588,7 +589,7 @@
    "products": 0,
    "status": "unreachable",
    "message": "site injoignable",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "IT"
   },
   "IT|Apple": {
@@ -598,18 +599,17 @@
    "products": 20,
    "status": "ok",
    "message": "20 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "IT"
   },
   "IT|Samsung": {
    "store": "Samsung",
    "site": "https://www.samsung.com",
    "pages": 20,
-   "products": 207,
+   "products": 131,
    "status": "ok",
-   "message": "207 produits lus",
-   "last_error": "HTTP 404",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "131 produits lus",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "IT"
   },
   "ES|Amazon": {
@@ -619,7 +619,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 2 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "ES"
   },
   "ES|PcComponentes": {
@@ -629,7 +629,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "ES"
   },
   "ES|MediaMarkt": {
@@ -639,8 +639,8 @@
    "products": 120,
    "status": "ok",
    "message": "120 produits lus",
-   "last_error": "HTTP 0 URL can't contain control characters. '/es/category/smartphones-263.html?specialty=Pantalla curva' (found at least ' ')",
-   "checked": "2026-12-30T09:00+00:00",
+   "last_error": "HTTP 403",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "ES"
   },
   "ES|El Corte Inglés": {
@@ -650,7 +650,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "ES"
   },
   "ES|Fnac": {
@@ -660,7 +660,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "ES"
   },
   "ES|Worten": {
@@ -670,7 +670,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "ES"
   },
   "ES|Carrefour": {
@@ -680,7 +680,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 4 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "ES"
   },
   "ES|Coolmod": {
@@ -690,7 +690,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 8 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "ES"
   },
   "ES|Phone House": {
@@ -701,7 +701,7 @@
    "status": "ok",
    "message": "5 produits lus",
    "last_error": "HTTP 500",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "ES"
   },
   "ES|Apple": {
@@ -711,7 +711,7 @@
    "products": 20,
    "status": "ok",
    "message": "20 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "ES"
   },
   "KR|Coupang": {
@@ -721,7 +721,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "KR"
   },
   "KR|Danawa": {
@@ -731,7 +731,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 1 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "KR"
   },
   "KR|Naver Shopping": {
@@ -741,7 +741,7 @@
    "products": 0,
    "status": "blocked",
    "message": "interdit par robots.txt",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "KR"
   },
   "KR|11st": {
@@ -751,7 +751,7 @@
    "products": 0,
    "status": "unreachable",
    "message": "site injoignable",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "KR"
   },
   "KR|Gmarket": {
@@ -761,7 +761,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "KR"
   },
   "KR|Auction": {
@@ -771,7 +771,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "KR"
   },
   "KR|SSG": {
@@ -781,7 +781,7 @@
    "products": 0,
    "status": "blocked",
    "message": "interdit par robots.txt",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "KR"
   },
   "KR|Lotte ON": {
@@ -791,7 +791,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "KR"
   },
   "KR|Interpark": {
@@ -801,7 +801,7 @@
    "products": 0,
    "status": "unreachable",
    "message": "site injoignable",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "KR"
   },
   "KR|Hi-Mart": {
@@ -811,7 +811,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "KR"
   },
   "JP|Amazon.co.jp": {
@@ -821,7 +821,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 2 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "JP"
   },
   "JP|Rakuten": {
@@ -831,18 +831,17 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 2 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "JP"
   },
   "JP|Yahoo Shopping": {
    "store": "Yahoo Shopping",
    "site": "https://shopping.yahoo.co.jp",
-   "pages": 19,
-   "products": 17,
+   "pages": 20,
+   "products": 20,
    "status": "ok",
-   "message": "17 produits lus",
-   "last_error": "interdit par robots.txt",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "20 produits lus",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "JP"
   },
   "JP|Kakaku.com": {
@@ -853,7 +852,7 @@
    "status": "no_data",
    "message": "pages lues mais sans prix lisible (lecteur sur mesure nécessaire)",
    "last_error": "HTTP 404",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "JP"
   },
   "JP|Yodobashi": {
@@ -863,7 +862,7 @@
    "products": 0,
    "status": "unreachable",
    "message": "site injoignable",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "JP"
   },
   "JP|Bic Camera": {
@@ -873,7 +872,7 @@
    "products": 0,
    "status": "unreachable",
    "message": "site injoignable",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "JP"
   },
   "JP|Yamada Denki": {
@@ -883,7 +882,7 @@
    "products": 0,
    "status": "unreachable",
    "message": "site injoignable",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "JP"
   },
   "JP|Joshin": {
@@ -893,18 +892,18 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "JP"
   },
   "JP|Sofmap": {
    "store": "Sofmap",
    "site": "https://www.sofmap.com",
    "pages": 20,
-   "products": 6,
+   "products": 8,
    "status": "ok",
-   "message": "6 produits lus",
+   "message": "8 produits lus",
    "last_error": "HTTP 0 <urlopen error timed out>",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "JP"
   },
   "JP|Apple": {
@@ -914,7 +913,7 @@
    "products": 20,
    "status": "ok",
    "message": "20 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "JP"
   },
   "AU|Amazon": {
@@ -924,7 +923,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 2 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AU"
   },
   "AU|JB Hi-Fi": {
@@ -934,7 +933,7 @@
    "products": 10,
    "status": "ok",
    "message": "10 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AU"
   },
   "AU|Harvey Norman": {
@@ -944,7 +943,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 2 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AU"
   },
   "AU|Officeworks": {
@@ -955,7 +954,7 @@
    "status": "no_data",
    "message": "pages lues mais sans prix lisible (lecteur sur mesure nécessaire)",
    "last_error": "HTTP 404",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AU"
   },
   "AU|The Good Guys": {
@@ -965,7 +964,7 @@
    "products": 12,
    "status": "ok",
    "message": "12 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AU"
   },
   "AU|Kogan": {
@@ -975,7 +974,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 1 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AU"
   },
   "AU|Catch": {
@@ -985,7 +984,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AU"
   },
   "AU|Bing Lee": {
@@ -995,7 +994,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AU"
   },
   "AU|Centrecom": {
@@ -1006,7 +1005,7 @@
    "status": "blocked",
    "message": "le site refuse les robots (HTTP 202 sur robots.txt)",
    "last_error": "le site refuse les robots (HTTP 202 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AU"
   },
   "AU|MSY": {
@@ -1016,7 +1015,7 @@
    "products": 20,
    "status": "ok",
    "message": "20 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AU"
   },
   "AE|Amazon.ae": {
@@ -1026,7 +1025,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 2 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AE"
   },
   "AE|Noon": {
@@ -1036,7 +1035,7 @@
    "products": 0,
    "status": "unreachable",
    "message": "site injoignable",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AE"
   },
   "AE|Sharaf DG": {
@@ -1046,7 +1045,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AE"
   },
   "AE|Carrefour": {
@@ -1056,7 +1055,7 @@
    "products": 0,
    "status": "unreachable",
    "message": "site injoignable",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AE"
   },
   "AE|Lulu": {
@@ -1064,9 +1063,9 @@
    "site": "https://www.luluhypermarket.com",
    "pages": 0,
    "products": 0,
-   "status": "refused",
-   "message": "le site refuse les robots (HTTP 522 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "status": "unreachable",
+   "message": "site injoignable",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AE"
   },
   "AE|Jumbo Electronics": {
@@ -1076,7 +1075,7 @@
    "products": 18,
    "status": "ok",
    "message": "18 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AE"
   },
   "AE|Emax": {
@@ -1086,7 +1085,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AE"
   },
   "AE|Eros": {
@@ -1096,7 +1095,7 @@
    "products": 0,
    "status": "unreachable",
    "message": "site injoignable",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AE"
   },
   "AE|Jacky's": {
@@ -1106,7 +1105,7 @@
    "products": 0,
    "status": "no_data",
    "message": "pages lues mais sans prix lisible (lecteur sur mesure nécessaire)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AE"
   },
   "AE|Virgin Megastore": {
@@ -1116,7 +1115,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "AE"
   },
   "SA|Amazon.sa": {
@@ -1126,7 +1125,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 2 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "SA"
   },
   "SA|Noon": {
@@ -1136,7 +1135,7 @@
    "products": 0,
    "status": "unreachable",
    "message": "site injoignable",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "SA"
   },
   "SA|Jarir": {
@@ -1146,7 +1145,7 @@
    "products": 20,
    "status": "ok",
    "message": "20 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "SA"
   },
   "SA|Extra": {
@@ -1156,7 +1155,7 @@
    "products": 0,
    "status": "no_data",
    "message": "pages lues mais sans prix lisible (lecteur sur mesure nécessaire)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "SA"
   },
   "SA|Carrefour": {
@@ -1166,7 +1165,7 @@
    "products": 0,
    "status": "unreachable",
    "message": "site injoignable",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "SA"
   },
   "SA|Lulu": {
@@ -1174,19 +1173,19 @@
    "site": "https://www.luluhypermarket.com",
    "pages": 0,
    "products": 0,
-   "status": "unreachable",
-   "message": "site injoignable",
-   "checked": "2026-12-30T09:00+00:00",
+   "status": "refused",
+   "message": "le site refuse les robots (HTTP 522 sur robots.txt)",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "SA"
   },
   "SA|Panda": {
    "store": "Panda",
    "site": "https://www.panda.sa",
    "pages": 20,
-   "products": 16,
+   "products": 20,
    "status": "ok",
-   "message": "16 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "20 produits lus",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "SA"
   },
   "SA|Sharaf DG": {
@@ -1196,7 +1195,7 @@
    "products": 0,
    "status": "unreachable",
    "message": "site injoignable",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "SA"
   },
   "SA|SACO": {
@@ -1206,7 +1205,7 @@
    "products": 20,
    "status": "ok",
    "message": "20 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "SA"
   },
   "SA|Almanea": {
@@ -1216,7 +1215,7 @@
    "products": 20,
    "status": "ok",
    "message": "20 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "SA"
   },
   "QA|Jumbo Electronics": {
@@ -1226,7 +1225,7 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 11 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "QA"
   },
   "QA|Lulu": {
@@ -1234,9 +1233,9 @@
    "site": "https://www.luluhypermarket.com",
    "pages": 0,
    "products": 0,
-   "status": "refused",
-   "message": "le site refuse les robots (HTTP 522 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "status": "unreachable",
+   "message": "site injoignable",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "QA"
   },
   "QA|Carrefour": {
@@ -1246,7 +1245,7 @@
    "products": 0,
    "status": "unreachable",
    "message": "site injoignable",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "QA"
   },
   "QA|Noon": {
@@ -1256,17 +1255,17 @@
    "products": 0,
    "status": "unreachable",
    "message": "site injoignable",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "QA"
   },
   "QA|Ansar Gallery": {
    "store": "Ansar Gallery",
    "site": "https://www.ansargallery.com",
    "pages": 20,
-   "products": 19,
+   "products": 17,
    "status": "ok",
-   "message": "19 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "17 produits lus",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "QA"
   },
   "QA|Rawabi": {
@@ -1276,27 +1275,27 @@
    "products": 0,
    "status": "no_products",
    "message": "0 fiches produit trouvées dans 1 sitemap(s)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "QA"
   },
   "QA|iSpace": {
    "store": "iSpace",
    "site": "https://www.ispace.qa",
    "pages": 20,
-   "products": 12,
+   "products": 16,
    "status": "ok",
-   "message": "12 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "16 produits lus",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "QA"
   },
   "QA|Electronyat": {
    "store": "Electronyat",
    "site": "https://www.electronyat.qa",
    "pages": 20,
-   "products": 18,
+   "products": 14,
    "status": "ok",
-   "message": "18 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "message": "14 produits lus",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "QA"
   },
   "QA|Digital Zone": {
@@ -1306,7 +1305,7 @@
    "products": 20,
    "status": "ok",
    "message": "20 produits lus",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "QA"
   },
   "QA|Virgin Megastore": {
@@ -1316,7 +1315,7 @@
    "products": 0,
    "status": "refused",
    "message": "le site refuse les robots (HTTP 403 sur robots.txt)",
-   "checked": "2026-12-30T09:00+00:00",
+   "checked": "2026-12-30T10:57+00:00",
    "country": "QA"
   }
  }
